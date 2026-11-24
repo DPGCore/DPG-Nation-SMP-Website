@@ -172,7 +172,7 @@
       "badge": ""
     },
     {
-      "name": "VIP+",
+      "name": "Elite",
       "price": {
         "INR": 199,
         "USD": 2.39
@@ -190,7 +190,7 @@
       "badge": ""
     },
     {
-      "name": "MVP",
+      "name": "Legend",
       "price": {
         "INR": 299,
         "USD": 3.59
@@ -198,32 +198,14 @@
       "colour": "blue",
       "tagline": "A premium rank for dedicated players.",
       "perks": [
-        "Everything in VIP+",
-        "Exclusive MVP chat prefix",
+        "Everything in Elite",
+        "Exclusive Legend chat prefix",
         "Custom join message",
         "Extra claim blocks",
-        "MVP role in Discord"
+        "Legend role in Discord"
       ],
       "featured": true,
       "badge": "Best value"
-    },
-    {
-      "name": "GOD",
-      "price": {
-        "INR": 499,
-        "USD": 5.99
-      },
-      "colour": "red",
-      "tagline": "The top supporter rank with the biggest perk bundle.",
-      "perks": [
-        "Everything in MVP",
-        "Unlimited /home slots",
-        "Cosmetic pet and particle trail",
-        "Early access to new features",
-        "Private support channel in Discord"
-      ],
-      "featured": false,
-      "badge": "Ultimate"
     },
     {
       "name": "Media",
