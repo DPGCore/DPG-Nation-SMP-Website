@@ -20,7 +20,7 @@
 
   "redirect": {
     "_help": "Where 'Buy now' / 'Continue to payment' sends players when the item has no orderLink of its own. Leave it empty to use the Discord link from config.json.",
-    "defaultOrderLink": ""
+    "defaultOrderLink": "https://discord.gg/Z7tV49FMQ2"
   },
 
   "pages": {
@@ -35,7 +35,7 @@
       "boardText": "Every rank is applied automatically within a few minutes.",
       "note": "Ranks are applied automatically within a few minutes of payment. Need help? Ask in Discord.",
       "buttonText": "Order Now",
-      "orderLink": ""
+      "orderLink": "https://discord.gg/Z7tV49FMQ2"
     },
 
     "coins": {
@@ -49,32 +49,32 @@
       "buttonText": "Buy coins",
       "cards": [
         {
-          "name": "1,000 coins",
-          "amount": "1K",
+          "name": "2,000 coins",
+          "amount": "2K",
           "image": "assets/coin.png",
-          "price": { "INR": 99, "USD": 0.99 },
+          "price": { "INR": 49, "USD": 0.53 },
           "colour": "gold",
           "tagline": "A small top-up for everyday shopping.",
-          "perks": ["1,000 in-game coins", "Added to your balance instantly"],
+          "perks": ["2,000 in-game coins", "Added to your balance instantly"],
           "featured": false,
           "badge": ""
         },
         {
-          "name": "5,000 coins",
-          "amount": "5K",
+          "name": "6,000 coins",
+          "amount": "6K",
           "image": "assets/coin.png",
-          "price": { "INR": 399, "USD": 4.99 },
+          "price": { "INR": 199, "USD": 2.14 },
           "colour": "#eab308",
           "tagline": "Most popular pack with bonus coins.",
-          "perks": ["5,000 in-game coins", "+500 bonus coins"],
+          "perks": ["6,000 in-game coins", "+500 bonus coins"],
           "featured": true,
           "badge": "Popular"
         },
         {
-          "name": "12,000 coins",
-          "amount": "12K",
+          "name": "15,000 coins",
+          "amount": "15K",
           "image": "assets/coin.png",
-          "price": { "INR": 799, "USD": 9.99 },
+          "price": { "INR": 599, "USD": 6.45 },
           "colour": "orange",
           "tagline": "Best value for regular players.",
           "perks": ["12,000 in-game coins", "+2,000 bonus coins"],
@@ -98,7 +98,7 @@
           "name": "3 crate keys",
           "amount": "x3",
           "image": "assets/key.png",
-          "price": { "INR": 149, "USD": 1.99 },
+          "price": { "INR": 99, "USD": 1.07 },
           "colour": "purple",
           "tagline": "Try your luck on the common crate.",
           "perks": ["3 common crate keys", "Works on all crates"],
@@ -109,21 +109,21 @@
           "name": "10 crate keys",
           "amount": "x10",
           "image": "assets/key.png",
-          "price": { "INR": 399, "USD": 4.99 },
+          "price": { "INR": 299, "USD": 3.22 },
           "colour": "#a855f7",
           "tagline": "A solid bundle with a bonus key.",
-          "perks": ["10 common crate keys", "+1 bonus key"],
+          "perks": ["9 common crate keys", "+1 legendary key"],
           "featured": true,
           "badge": "Best value"
         },
         {
-          "name": "25 crate keys",
-          "amount": "x25",
+          "name": "20 crate keys",
+          "amount": "x20",
           "image": "assets/key.png",
-          "price": { "INR": 899, "USD": 11.99 },
+          "price": { "INR": 699, "USD": 7.52 },
           "colour": "magenta",
           "tagline": "For serious crate openers.",
-          "perks": ["25 common crate keys", "+5 legendary crate keys"],
+          "perks": ["15 common crate keys", "+5 legendary crate keys"],
           "featured": false,
           "badge": "Collector"
         }
