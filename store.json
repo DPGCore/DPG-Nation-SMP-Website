@@ -176,13 +176,11 @@
       "featured": true,
       "badge": "Best value"
     },
-   
-{
+    {
   "name": "Media",
   "price": {
     "INR": 10,
     "USD": 19.99
-  },
   "colour": "red",
   "tagline": "Exclusive creator rank — only 20 slots available!",
   "perks": [
