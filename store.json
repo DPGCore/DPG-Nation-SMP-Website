@@ -135,61 +135,68 @@
 
   "ranks": [
     {
-      "name": "VIP",
-      "price": { "INR": 449, "USD": 4.99 },
+      "name": "Elite",
+      "price": { "INR": 99, "USD": 1.07 },
       "colour": "gold",
       "tagline": "A perfect first step to support the server.",
       "perks": [
-        "Coloured name in chat",
-        "2 extra /home slots",
-        "/fly in the lobby",
-        "VIP role in Discord"
+        "Exclusive Elite chat prefix",
+        " extra /home slots",
+        "/fly in the lobby Only One Time",
       ],
       "featured": false,
       "badge": ""
     },
     {
-      "name": "VIP+",
-      "price": { "INR": 749, "USD": 7.99 },
+      "name": "VIP",
+      "price": { "INR": 399, "USD": 4.29 },
       "colour": "#a855f7",
       "tagline": "More homes, more commands, more fun.",
       "perks": [
-        "Everything in VIP",
-        "5 extra /home slots",
-        "Access to /workbench and /enderchest",
+        "Exclusive VIP chat prefix",
+        "extra /home slots",
+        "Get Create keys",
+        "/fly in the lobby Only One Time",
         "Priority queue when the server is full",
-        "Monthly cosmetic crate"
       ],
       "featured": false,
       "badge": ""
     },
     {
-      "name": "MVP",
-      "price": { "INR": 899, "USD": 9.99 },
+      "name": "Legend",
+      "price": { "INR": 599, "USD": 6.45 },
       "colour": "blue",
       "tagline": "Stand out everywhere you go.",
       "perks": [
-        "Everything in VIP+",
-        "Exclusive MVP chat prefix",
+        "Exclusive Legend chat prefix",
         "Custom join message",
         "Extra claim blocks",
-        "MVP role in Discord"
+        "Legend role in Discord"
       ],
       "featured": true,
       "badge": "Best value"
     },
-    {
-      "name": "GOD",
-      "price": { "INR": 1799, "USD": 19.99 },
-      "colour": "red",
-      "tagline": "The full package for serious players.",
-      "perks": [
-        "Everything in MVP",
-        "Unlimited /home slots",
-        "Cosmetic pet and particle trail",
-        "Early access to new features",
-        "Private support channel in Discord"
-      ],
+   
+{
+  "name": "Media",
+  "price": {
+    "INR": 10,
+    "USD": 19.99
+  },
+  "colour": "red",
+  "tagline": "Exclusive creator rank — only 20 slots available!",
+  "perks": [
+    "Exclusive Media chat prefix",
+    "Limited to 20 approved creators",
+    "At least one social media channel required",
+    "Submit your social media channel link to apply",
+    "Staff verification required",
+    "Custom creator recognition in Discord",
+    "Early access to selected server updates"
+  ],
+  "featured": true,
+  "badge": "LIMITED 20"
+},
       "featured": false,
       "badge": "Ultimate"
     }
