@@ -27,7 +27,7 @@
   },
   "redirect": {
     "_help": "Where 'Buy now' / 'Continue to payment' sends players when the item has no orderLink of its own. Leave it empty to use the Discord link from config.json.",
-    "defaultOrderLink": ""
+    "defaultOrderLink": "https://discord.gg/Z7tV49FMQ2"
   },
   "pages": {
     "_help": "One block per store page. 'navLabel' = the tab name in the store menu. 'colour' = the colour of the whole page (a name like gold, purple, blue or a hex value; empty = the site colour from config.json). 'cards' (coins and keys) are the packs for sale.",
@@ -40,7 +40,7 @@
       "boardText": "Rank orders are reviewed by the DPG team before delivery.",
       "note": "After placing an order, open a Discord ticket and provide your Minecraft username. Ranks are delivered after payment and details are verified.",
       "buttonText": "Order via Discord",
-      "orderLink": ""
+      "orderLink": "https://discord.gg/Z7tV49FMQ2"
     },
     "coins": {
       "navLabel": "Coins",
