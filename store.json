@@ -1,21 +1,209 @@
-
 {
-  "name": "Media",
-  "price": {
-    "INR": 10,
-    "USD": 19.99
+  "_help": "store.json = everything you sell on the store. Prices, perks, coin packs, crate keys, page words and page colours all live here. Copy a { } block to add an item, delete a block to remove one. config.json has the server name, IP and Discord link; site.json has the homepage settings.",
+  "currency": {
+    "_help": "The money players can pay in. 'rate' = how many of this currency equal 1 unit of 'base'. 'decimals' = digits after the decimal point (0 shows ₹449, 2 shows $4.99).",
+    "default": "INR",
+    "base": "INR",
+    "options": {
+      "INR": {
+        "label": "INR",
+        "symbol": "₹",
+        "decimals": 0,
+        "rate": 1
+      },
+      "USD": {
+        "label": "USD",
+        "symbol": "$",
+        "decimals": 2,
+        "rate": 0.012
+      }
+    }
   },
-  "colour": "red",
-  "tagline": "Exclusive creator rank — only 20 slots available!",
-  "perks": [
-    "Exclusive Media chat prefix",
-    "Limited to 20 approved creators",
-    "At least one social media channel required",
-    "Submit your social media channel link to apply",
-    "Staff verification required",
-    "Custom creator recognition in Discord",
-    "Early access to selected server updates"
-  ],
-  "featured": true,
-  "badge": "LIMITED 20"
+  "scroll": {
+    "_help": "'enabled': false freezes the store page (no background colour shift, no fade-ins). 'colourShift' moves the background colour as you scroll. 'reveal' fades cards and headings in as they reach the screen.",
+    "enabled": true,
+    "colourShift": true,
+    "reveal": true
+  },
+  "redirect": {
+    "_help": "Where 'Buy now' / 'Continue to payment' sends players when the item has no orderLink of its own. Leave it empty to use the Discord link from config.json.",
+    "defaultOrderLink": ""
+  },
+  "pages": {
+    "_help": "One block per store page. 'navLabel' = the tab name in the store menu. 'colour' = the colour of the whole page (a name like gold, purple, blue or a hex value; empty = the site colour from config.json). 'cards' (coins and keys) are the packs for sale.",
+    "ranks": {
+      "navLabel": "Ranks",
+      "colour": "",
+      "title": "Ranks",
+      "subtitle": "Choose a rank, review its perks, and contact our team to arrange your purchase.",
+      "boardTitle": "Available ranks",
+      "boardText": "Rank orders are reviewed by the DPG team before delivery.",
+      "note": "After placing an order, open a Discord ticket and provide your Minecraft username. Ranks are delivered after payment and details are verified.",
+      "buttonText": "Order via Discord",
+      "orderLink": ""
+    },
+    "coins": {
+      "navLabel": "Coins",
+      "colour": "gold",
+      "title": "Coins",
+      "subtitle": "Choose a coin pack for your DPG Nation SMP balance.",
+      "boardTitle": "Coin packs",
+      "boardText": "Coin orders are confirmed by staff before coins are added.",
+      "note": "Open a Discord ticket after ordering. Include your Minecraft username and order details.",
+      "buttonText": "Order coins",
+      "cards": [
+        {
+          "name": "1,000 coins",
+          "amount": "1K",
+          "image": "assets/coin.png",
+          "price": {
+            "INR": 19,
+            "USD": 0.23
+          },
+          "colour": "gold",
+          "tagline": "A low-cost starter top-up.",
+          "perks": [
+            "1,000 in-game coins",
+            "Added to your balance instantly"
+          ],
+          "featured": false,
+          "badge": ""
+        },
+        {
+          "name": "5,000 coins",
+          "amount": "5K",
+          "image": "assets/coin.png",
+          "price": {
+            "INR": 79,
+            "USD": 0.95
+          },
+          "colour": "#eab308",
+          "tagline": "A popular pack for regular shopping.",
+          "perks": [
+            "5,000 in-game coins",
+            "+500 bonus coins"
+          ],
+          "featured": true,
+          "badge": "Popular"
+        },
+        {
+          "name": "12,000 coins",
+          "amount": "12K",
+          "image": "assets/coin.png",
+          "price": {
+            "INR": 149,
+            "USD": 1.79
+          },
+          "colour": "orange",
+          "tagline": "More coins for bigger purchases.",
+          "perks": [
+            "12,000 in-game coins",
+            "+2,000 bonus coins"
+          ],
+          "featured": false,
+          "badge": "Best value"
+        }
+      ]
+    },
+    "keys": {
+      "navLabel": "Keys",
+      "colour": "purple",
+      "title": "Crate keys",
+      "subtitle": "Earn Common and Legendary crate keys through server gameplay, events and staff rewards.",
+      "boardTitle": "Crate key bundles",
+      "boardText": "Crate keys are not sold for randomized rewards. Watch Discord announcements for key events.",
+      "note": "Keys are awarded in-game by the server team.",
+      "buttonText": "View key information",
+      "cards": []
+    }
+  },
+  "_ranksHelp": "Ranks are text only - no artwork is shown on rank cards or the rank detail page. Copy a { ... } block to add another rank and delete a block to remove one. 'colour' can be a name or hex value. 'price' can be per currency, one plain number in the base currency, or ready-made text such as 'Application only'. 'featured': true makes it the most popular rank. 'orderLink' is optional.",
+  "ranks": [
+    {
+      "name": "VIP",
+      "price": {
+        "INR": 99,
+        "USD": 1.19
+      },
+      "colour": "gold",
+      "tagline": "A great first upgrade for DPG Nation SMP.",
+      "perks": [
+        "Coloured name in chat",
+        "2 extra /home slots",
+        "/fly in the lobby",
+        "VIP role in Discord"
+      ],
+      "featured": false,
+      "badge": ""
+    },
+    {
+      "name": "VIP+",
+      "price": {
+        "INR": 199,
+        "USD": 2.39
+      },
+      "colour": "#a855f7",
+      "tagline": "More convenience and extra server perks.",
+      "perks": [
+        "Everything in VIP",
+        "5 extra /home slots",
+        "Access to /workbench and /enderchest",
+        "Priority queue when the server is full",
+        "Monthly cosmetic crate"
+      ],
+      "featured": false,
+      "badge": ""
+    },
+    {
+      "name": "MVP",
+      "price": {
+        "INR": 299,
+        "USD": 3.59
+      },
+      "colour": "blue",
+      "tagline": "A premium rank for dedicated players.",
+      "perks": [
+        "Everything in VIP+",
+        "Exclusive MVP chat prefix",
+        "Custom join message",
+        "Extra claim blocks",
+        "MVP role in Discord"
+      ],
+      "featured": true,
+      "badge": "Best value"
+    },
+    {
+      "name": "GOD",
+      "price": {
+        "INR": 499,
+        "USD": 5.99
+      },
+      "colour": "red",
+      "tagline": "The top supporter rank with the biggest perk bundle.",
+      "perks": [
+        "Everything in MVP",
+        "Unlimited /home slots",
+        "Cosmetic pet and particle trail",
+        "Early access to new features",
+        "Private support channel in Discord"
+      ],
+      "featured": false,
+      "badge": "Ultimate"
+    },
+    {
+      "name": "Media",
+      "price": "Application only",
+      "colour": "#ef4444",
+      "tagline": "Exclusive creator rank — only 20 approved slots.",
+      "perks": [
+        "Limited to 20 approved creators",
+        "At least one active social media channel required",
+        "Submit a public channel or profile link when applying",
+        "DPG staff review and approval required",
+        "Media chat prefix and Discord role after approval"
+      ],
+      "featured": false,
+      "badge": "20 SLOTS"
+    }
+  ]
 }
