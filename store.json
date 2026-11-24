@@ -106,15 +106,50 @@
       ]
     },
     "keys": {
-      "navLabel": "Keys",
+      "navLabel": "Crate Keys",
       "colour": "purple",
-      "title": "Crate keys",
-      "subtitle": "Earn Common and Legendary crate keys through server gameplay, events and staff rewards.",
-      "boardTitle": "Crate key bundles",
-      "boardText": "Crate keys are not sold for randomized rewards. Watch Discord announcements for key events.",
-      "note": "Keys are awarded in-game by the server team.",
-      "buttonText": "View key information",
-      "cards": []
+      "title": "Common & Legendary Crate Keys",
+      "subtitle": "Choose the key type for the matching crate in the DPG Nation SMP Lobby.",
+      "boardTitle": "Available crate keys",
+      "boardText": "Common keys open the Common Crate. Legendary keys open the Legendary Crate. Each key only works with its matching crate.",
+      "note": "After placing an order, open a Discord ticket and provide your Minecraft username. Staff will verify the order and deliver the keys.",
+      "buttonText": "Order keys",
+      "cards": [
+        {
+          "name": "Common Crate Keys",
+          "amount": "x3",
+          "image": "assets/key.png",
+          "price": {
+            "INR": 149,
+            "USD": 1.99
+          },
+          "colour": "purple",
+          "tagline": "Three keys for the Common Crate.",
+          "perks": [
+            "3 Common Crate keys",
+            "Only opens the Common Crate"
+          ],
+          "featured": true,
+          "badge": "Common"
+        },
+        {
+          "name": "Legendary Crate Keys",
+          "amount": "x1",
+          "image": "assets/key.png",
+          "price": {
+            "INR": 399,
+            "USD": 4.99
+          },
+          "colour": "#eab308",
+          "tagline": "A key for the exclusive Legendary Crate.",
+          "perks": [
+            "1 Legendary Crate key",
+            "Only opens the Legendary Crate"
+          ],
+          "featured": false,
+          "badge": "Legendary"
+        }
+      ]
     }
   },
   "_ranksHelp": "Ranks are text only - no artwork is shown on rank cards or the rank detail page. Copy a { ... } block to add another rank and delete a block to remove one. 'colour' can be a name or hex value. 'price' can be per currency, one plain number in the base currency, or ready-made text such as 'Application only'. 'featured': true makes it the most popular rank. 'orderLink' is optional.",
