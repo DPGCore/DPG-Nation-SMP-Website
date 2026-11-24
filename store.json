@@ -175,26 +175,19 @@
       ],
       "featured": true,
       "badge": "Best value"
-    },
+  },
     {
-  "name": "Media",
-  "price": {
-    "INR": 10,
-    "USD": 19.99
-  "colour": "red",
-  "tagline": "Exclusive creator rank — only 20 slots available!",
-  "perks": [
-    "Exclusive Media chat prefix",
-    "Limited to 20 approved creators",
-    "At least one social media channel required",
-    "Submit your social media channel link to apply",
-    "Staff verification required",
-    "Custom creator recognition in Discord",
-    "Early access to selected server updates"
-  ],
-  "featured": true,
-  "badge": "LIMITED 20"
-},
+      "name": "GOD",
+      "price": { "INR": 1799, "USD": 19.99 },
+      "colour": "red",
+      "tagline": "The full package for serious players.",
+      "perks": [
+        "Everything in MVP",
+        "Unlimited /home slots",
+        "Cosmetic pet and particle trail",
+        "Early access to new features",
+        "Private support channel in Discord"
+      ],
       "featured": false,
       "badge": "Ultimate"
     }
