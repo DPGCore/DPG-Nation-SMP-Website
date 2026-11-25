@@ -118,6 +118,11 @@ h1{font-size:clamp(2.7rem,7.2vw,5.2rem);margin-bottom:18px;overflow-wrap:anywher
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:12px 22px;font-size:.93rem;min-height:44px}
 .btn.ghost:hover{background:var(--glass-2);border-color:var(--stroke-2);filter:none}
 .ipbox button:active,.btn:active{transform:translateY(1px)}
+.edition-label{font:700 .76rem var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 7px}
+.ipbox.bedrock-box{margin-bottom:16px}
+.ipbox.bedrock-box code{white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+.bedrock-port{color:var(--muted);font:600 .82rem var(--ui);padding:0 16px 12px}
+
 
 /* ---------- hero visual: glass live card ---------- */
 .stage{position:relative;display:grid;place-items:center;padding:12px 0}
@@ -624,9 +629,18 @@ footer.site-footer{position:relative;z-index:1;margin-top:clamp(16px,3vw,40px);b
       <div class="status" id="status"><span class="dot"></span><span id="statusText">Checking…</span></div>
       <h1 id="heroName"></h1>
       <p id="heroTagline" class="lead"></p>
+      <p class="edition-label">Java Edition</p>
       <div class="ipbox">
         <code id="ipText"></code>
-        <button id="copyBtn" type="button"></button>
+        <button id="copyBtn" type="button">Copy Java IP</button>
+      </div>
+      <div id="bedrockConnection">
+        <p class="edition-label">Bedrock Edition</p>
+        <div class="ipbox bedrock-box">
+          <code id="bedrockIpText"></code>
+          <button id="bedrockCopyBtn" type="button">Copy</button>
+        </div>
+        <p class="bedrock-port">Port: <strong id="bedrockPortText">19132</strong></p>
       </div>
       <a id="heroDiscord" class="btn ghost" target="_blank" rel="noopener"></a>
 
@@ -981,7 +995,7 @@ function previewDoc(name){
 }
 
 const FALLBACK = {
-  server:{name:"Example MC",tagline:"Edit config.json to customise this page.",ip:"play.examplemc.fun",bedrock:false,bedrockPort:19132,refreshSeconds:30},
+  server:{name:"Example MC",tagline:"Edit config.json to customise this page.",ip:"play.examplemc.fun",bedrockIp:"",bedrock:false,bedrockPort:19132,refreshSeconds:30},
   logo:"",favicon:"",animations:true,tilt:true,stickyMobileBar:true,useServerIcon:true,showMotd:true,
   discord:{link:"https://discord.gg/S763GafZPR",title:"Join our Discord",text:"Chat with players and get support."},
   theme:{default:"blue",options:{red:{label:"Red",accent:"#ff3b3b",accent2:"#ff7a45"},blue:{label:"Blue",accent:"#3b82ff",accent2:"#22d3ee"},yellow:{label:"Yellow",accent:"#ffd23f",accent2:"#ff9f1c"},purple:{label:"Purple",accent:"#a855f7",accent2:"#ec4899"},white:{label:"White",accent:"#f2f2f2",accent2:"#b8b8c0"},pink:{label:"Pink",accent:"#ec4899",accent2:"#f472b6"},orange:{label:"Orange",accent:"#f97316",accent2:"#fbbf24"},green:{label:"Green",accent:"#22c55e",accent2:"#84cc16"},lime:{label:"Lime",accent:"#a3e635",accent2:"#4ade80"},teal:{label:"Teal",accent:"#14b8a6",accent2:"#22d3ee"},cyan:{label:"Cyan",accent:"#22d3ee",accent2:"#3b82f6"},indigo:{label:"Indigo",accent:"#6366f1",accent2:"#a855f7"},magenta:{label:"Magenta",accent:"#d946ef",accent2:"#ec4899"},gold:{label:"Gold",accent:"#eab308",accent2:"#f59e0b"},crimson:{label:"Crimson",accent:"#dc2626",accent2:"#f97316"},slate:{label:"Slate",accent:"#94a3b8",accent2:"#64748b"}}},
@@ -1043,7 +1057,8 @@ function mergeConfig(advanced,simple,site,store){
       ...(base.server||{}),
       name:s.serverName||(base.server&&base.server.name)||fb.server.name,
       ip:s.serverIp||fb.server.ip,
-      bedrock:(base.server&&base.server.bedrock)===true,
+      bedrockIp:s.bedrockServerIp||(base.server&&base.server.bedrockIp)||"",
+      bedrock:s.bedrockPlayersCanJoin===true,
       bedrockPort:s.bedrockPort||fb.server.bedrockPort
     },
     logo:s.logoPath||base.logo||fb.logo,
@@ -1477,11 +1492,13 @@ async function setupStoreSearch(cfg){
 }
 
 /* ---------- copy IP ---------- */
-async function copyIp(cfg){
-  const ip=cfg.server.ip;
+async function copyIp(cfg,edition="java"){
+  const ip=edition==="bedrock"
+    ? `${cfg.server.bedrockIp}:${cfg.server.bedrockPort||19132}`
+    : cfg.server.ip;
   try{await navigator.clipboard.writeText(ip)}catch(e){
     const t=document.createElement("textarea");t.value=ip;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}
-  toast(cfg.hero.copiedText||"Copied");
+  toast(edition==="bedrock"?"Bedrock IP + Port copied":(cfg.hero.copiedText||"Java IP copied"));
 }
 
 /* ---------- content ---------- */
@@ -1500,7 +1517,10 @@ function fill(cfg){
   document.title=s.name+" – Minecraft Server";
   $("brandName").textContent=s.name; $("heroName").textContent=s.name; $("heroTagline").textContent=s.tagline;
   $("ipText").textContent=s.ip; $("navIp").textContent=s.ip;
-  $("copyBtn").textContent=h.joinButton; $("stickyCopy").textContent=h.joinButton;
+  $("bedrockIpText").textContent=s.bedrockIp||"Bedrock IP not configured";
+  $("bedrockPortText").textContent=s.bedrockPort||19132;
+  $("bedrockConnection").hidden=!(s.bedrock && s.bedrockIp);
+  $("copyBtn").textContent="Copy Java IP"; $("stickyCopy").textContent="Copy Java IP";
   $("playersLabel").textContent=h.playersLabel; $("whoLabel").textContent=h.whoLabel||"Who’s online";
   if(cfg.favicon) $("favicon").href=cfg.favicon;
   ["logo","heroLogo"].forEach(id=>{
@@ -1509,7 +1529,8 @@ function fill(cfg){
     if(!cfg.logo){ i.style.display="none"; return; }
     i.src=cfg.logo; i.onerror=()=>i.style.display="none";
   });
-  ["copyBtn","navCopy","stickyCopy"].forEach(id=>$(id).onclick=()=>copyIp(cfg));
+  ["copyBtn","navCopy","stickyCopy"].forEach(id=>$(id).onclick=()=>copyIp(cfg,"java"));
+  $("bedrockCopyBtn").onclick=()=>copyIp(cfg,"bedrock");
 
   const d=cfg.discord;
   ["heroDiscord","discordBtn","stickyDiscord","onlineDiscord"].forEach(id=>$(id).href=d.link);
