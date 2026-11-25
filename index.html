@@ -1044,7 +1044,7 @@ function mergeConfig(advanced,simple,site,store){
   const discordLink=s.discordLink||fb.discord.link;
   const baseFaq=(base.faq&&base.faq.length)?base.faq:fb.faq;
   const bedrockAnswer=s.bedrockPlayersCanJoin===true
-    ? `Bedrock players can join at ${s.serverIp||fb.server.ip} using port ${s.bedrockPort||fb.server.bedrockPort}.`
+    ? `Bedrock players can join at ${s.bedrockServerIp||(base.server&&base.server.bedrockIp)||"dpg-nation-smp-4097e1.in.bedrock.shulkerboxes.com"} using port ${s.bedrockPort||fb.server.bedrockPort}.`
     : "This server is for Java Edition players. Bedrock players cannot join.";
   const faq=baseFaq.map(item=>item.q==="Can Bedrock players join?"?{...item,a:bedrockAnswer}:item);
   const footer={...fb.footer,...(base.footer||{})};
