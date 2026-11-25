@@ -1,8 +1,9 @@
 {
   "serverName": "DPG Nation SMP",
   "serverIp": "dpg-nation-smp-4097e1.play.shulkerboxes.com",
+  "bedrockServerIp": "dpg-nation-smp-4097e1.in.bedrock.shulkerboxes.com",
   "bedrockPort": 19132,
-  "bedrockPlayersCanJoin": true, 
+  "bedrockPlayersCanJoin": true,
   "discordLink": "https://discord.gg/zrsPm9yy74",
   "logoPath": "DPG Nation SMP Neon Crown Logo.png",
   "defaultColour": "red",
