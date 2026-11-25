@@ -1903,17 +1903,40 @@ async function getJSON(url){
   try{const r=await fetch(url,{signal:c.signal}); if(!r.ok) throw new Error(r.status); return await r.json()} finally{clearTimeout(t)}
 }
 async function queryServer(s){
-  const host=s.bedrock?`${s.ip}:${s.bedrockPort||19132}`:s.ip, q=encodeURIComponent(host);
-  try{   // 1) mcstatus.io
-    const j=await getJSON(`https://api.mcstatus.io/v2/status/${s.bedrock?"bedrock":"java"}/${q}`);
-    return {online:!!j.online,now:j.players?.online??0,max:j.players?.max??0,
-            icon:j.icon||"",motd:j.motd?.raw||"",names:(j.players?.list||[]).map(p=>p.name_clean||p.name)};
-  }catch(e){}
-  // 2) mcsrvstat.us (backup)
-  const j=await getJSON(`https://api.mcsrvstat.us/${s.bedrock?"bedrock/":""}3/${q}`);
-  const m=j.motd?.raw;
-  return {online:!!j.online,now:j.players?.online??0,max:j.players?.max??0,
-          icon:j.icon||"",motd:Array.isArray(m)?m.join("\n"):(m||""),names:(j.players?.list||[]).map(p=>p.name)};
+  /* Check each enabled edition with its OWN address. Java and Bedrock may use
+     different hostnames, so never send the Java hostname to the Bedrock API. */
+  const targets=[{edition:"java",host:String(s.ip||"").trim()}];
+  if(s.bedrock && s.bedrockIp){
+    targets.push({edition:"bedrock",host:`${String(s.bedrockIp).trim()}:${s.bedrockPort||19132}`});
+  }
+  let hadValidResponse=false, lastError=null;
+  for(const target of targets){
+    if(!target.host) continue;
+    const q=encodeURIComponent(target.host);
+    const endpoints=[
+      `https://api.mcstatus.io/v2/status/${target.edition}/${q}`,
+      `https://api.mcsrvstat.us/${target.edition==="bedrock"?"bedrock/":""}3/${q}`
+    ];
+    for(const url of endpoints){
+      try{
+        const j=await getJSON(url);
+        hadValidResponse=true;
+        if(!j || j.online!==true) continue;
+        const m=j.motd?.raw;
+        const rawList=j.players?.list||[];
+        return {
+          online:true,
+          now:Number(j.players?.online)||0,
+          max:Number(j.players?.max)||0,
+          icon:j.icon||"",
+          motd:Array.isArray(m)?m.join("\n"):(m||""),
+          names:rawList.map(p=>p.name_clean||p.name).filter(Boolean)
+        };
+      }catch(error){ lastError=error; }
+    }
+  }
+  if(hadValidResponse) return {online:false,now:0,max:0,icon:"",motd:"",names:[]};
+  throw lastError||new Error("Could not reach any Minecraft status service");
 }
 /* the driftStore plugin is the most accurate source: it reads the server itself */
 async function queryPlugin(){
@@ -1974,7 +1997,10 @@ async function updateDiscord(cfg){
   }
 }
 
+let statusRequestRunning=false;
 async function updateStatus(cfg){
+  if(statusRequestRunning) return;
+  statusRequestRunning=true;
   const h=cfg.hero, st=$("status"), live=$("live");
   try{
     const r=(await queryPlugin())||await queryServer(cfg.server);
@@ -2008,6 +2034,8 @@ async function updateStatus(cfg){
     $("playersNow").textContent="–"; $("playersMax").textContent="–";
     $("statPlayers").textContent="–";
     updatePlayerSection({now:"–",max:"–",note:"Player count is unavailable"});
+  }finally{
+    statusRequestRunning=false;
   }
 }
 
