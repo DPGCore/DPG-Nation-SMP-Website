@@ -1,11 +1,3 @@
-
-
-
-
-
-
-
-
 {
   "_help": "store.json = everything you sell on the store. Prices, perks, coin packs, crate keys, page words and page colours all live here. Copy a { } block to add an item, delete a block to remove one. config.json has the server name, IP and Discord link; site.json has the homepage settings.",
   "currency": {
@@ -102,8 +94,3 @@
             "INR": 149,
             "USD": 1.79
           },
-You’ve reached your data analysis limit. Upgrade to ChatGPT Plus or try again tomorrow after 11:52 AM.
-
-
-
-
