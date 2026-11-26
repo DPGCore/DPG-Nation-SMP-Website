@@ -306,6 +306,8 @@ h2{font-size:clamp(1.85rem,4vw,2.9rem);margin-bottom:10px}
 .showcase-go{margin-top:auto;padding-top:6px;font:700 .8rem var(--ui);
   color:color-mix(in srgb,var(--accent) 85%,#fff)}
 
+.invite-note{margin-top:18px;color:var(--muted);font-size:.86rem;line-height:1.6}
+
 /* store search + most popular rank (index page) */
 .store-searchbar{display:flex;gap:10px;margin:4px 0 16px}
 .store-searchbar input{flex:1;min-width:0;padding:13px 16px;border-radius:13px;border:1px solid var(--stroke);
@@ -749,6 +751,36 @@ footer.site-footer{position:relative;z-index:1;margin-top:clamp(16px,3vw,40px);b
       </form>
       <div id="searchResults" class="search-results" hidden></div>
       <div id="popularRank" class="popular-rank" hidden></div>
+    </div>
+  </section>
+
+  <section id="inviteStore" class="features">
+    <div class="features-panel">
+      <div class="features-head">
+        <div>
+          <p class="features-kicker">Invite rewards</p>
+          <h2>Invite Store</h2>
+          <p>Invite friends to DPG Nation SMP and earn coins and crate keys. Rewards are based on valid invites.</p>
+        </div>
+      </div>
+      <div class="showcase-grid invite-rewards">
+        <article class="showcase-card">
+          <span class="showcase-tag">Every valid invite</span>
+          <h3>1,000 Coins</h3>
+          <p>Earn 1,000 in-game coins for each valid invite.</p>
+        </article>
+        <article class="showcase-card">
+          <span class="showcase-tag">10 invites</span>
+          <h3>1 Common Crate Key</h3>
+          <p>Reach 10 valid invites to earn one Common Crate Key.</p>
+        </article>
+        <article class="showcase-card">
+          <span class="showcase-tag">50 invites</span>
+          <h3>2 Legendary Crate Keys</h3>
+          <p>Reach 50 valid invites to earn two Legendary Crate Keys.</p>
+        </article>
+      </div>
+      <p class="invite-note">Invite rewards are subject to server verification. Contact the staff team on Discord to claim your rewards.</p>
     </div>
   </section>
 
@@ -1550,6 +1582,14 @@ function fill(cfg){
     else { a.href="#"+n.target; a.dataset.t=n.target; }
     nav.appendChild(a);
   });
+
+  if(![...nav.querySelectorAll("a")].some(a=>a.textContent.trim().toLowerCase()==="invite store")){
+    const inviteLink=document.createElement("a");
+    inviteLink.textContent="Invite Store";
+    inviteLink.href="#inviteStore";
+    inviteLink.dataset.t="inviteStore";
+    nav.appendChild(inviteLink);
+  }
 
   /* store button (site.json -> enableStoreButton + pages): the Store link on the right of the navbar */
   const ed=cfg.editor||DEFAULT_SITE, pages=ed.pages||{};
