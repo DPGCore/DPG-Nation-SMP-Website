@@ -94,3 +94,173 @@
             "INR": 149,
             "USD": 1.79
           },
+          "colour": "orange",
+          "tagline": "More coins for bigger purchases.",
+          "perks": [
+            "12,000 in-game coins",
+            "+2,000 bonus coins"
+          ],
+          "featured": false,
+          "badge": "Best value"
+        }
+      ]
+    },
+    "keys": {
+      "navLabel": "Crate Keys",
+      "colour": "purple",
+      "title": "Common & Legendary Crate Keys",
+      "subtitle": "Choose the key type for the matching crate in the DPG Nation SMP Lobby.",
+      "boardTitle": "Available crate keys",
+      "boardText": "Common keys open the Common Crate. Legendary keys open the Legendary Crate. Each key only works with its matching crate.",
+      "note": "After placing an order, open a Discord ticket and provide your Minecraft username. Staff will verify the order and deliver the keys.",
+      "buttonText": "Order keys",
+      "cards": [
+        {
+          "name": "Common Crate Keys",
+          "amount": "x3",
+          "image": "assets/key.png",
+          "price": {
+            "INR": 149,
+            "USD": 1.99
+          },
+          "colour": "purple",
+          "tagline": "Three keys for the Common Crate.",
+          "perks": [
+            "3 Common Crate keys",
+            "Only opens the Common Crate"
+          ],
+          "featured": true,
+          "badge": "Common"
+        },
+        {
+          "name": "Legendary Crate Keys",
+          "amount": "x1",
+          "image": "assets/key.png",
+          "price": {
+            "INR": 399,
+            "USD": 4.99
+          },
+          "colour": "#eab308",
+          "tagline": "A key for the exclusive Legendary Crate.",
+          "perks": [
+            "1 Legendary Crate key",
+            "Only opens the Legendary Crate"
+          ],
+          "featured": false,
+          "badge": "Legendary"
+        }
+      ]
+    },
+    "invites": {
+      "navLabel": "Invite Store",
+      "colour": "blue",
+      "title": "Invite Store",
+      "subtitle": "Invite genuine new players to DPG Nation SMP, earn rewards, and claim them through our Discord server.",
+      "boardTitle": "Invite rewards",
+      "boardText": "Every valid invite earns 1,000 in-game coins. Reach the milestones below to unlock extra rewards.",
+      "note": "To claim, open a ticket in the DPG Nation SMP Discord. Include your Minecraft username, Discord username, invite proof, and the reward you reached. Staff will verify your invites before issuing rewards.",
+      "buttonText": "Join Discord to claim",
+      "orderLink": "https://discord.gg/Z7tV49FMQ2",
+      "howToInvite": [
+        "Join the official DPG Nation SMP Discord server.",
+        "Create your personal Discord invite link using the server's Invite option.",
+        "Share your invite link with friends who are genuinely new to the Discord/server community.",
+        "Ask them to join using your link. Do not use alternate accounts or fake invites.",
+        "When you reach a reward milestone, open a Discord ticket and submit your details for staff verification."
+      ],
+      "howToClaim": [
+        "Open the DPG Nation SMP Discord server.",
+        "Go to the ticket/support channel and open an Invite Rewards ticket (or contact staff if that ticket option is not available).",
+        "Send your Minecraft username and Discord username.",
+        "Attach invite proof or a screenshot showing your invite count, if available.",
+        "Tell staff which reward you are claiming. Wait for verification and confirmation."
+      ],
+      "rewards": [
+        {
+          "requirement": "Each valid invite",
+          "reward": "1,000 in-game coins"
+        },
+        {
+          "requirement": "10 valid invites",
+          "reward": "1 Common Crate Key"
+        },
+        {
+          "requirement": "20 valid invites",
+          "reward": "Media Rank application eligibility; at least one active public social-media channel is required"
+        },
+        {
+          "requirement": "50 valid invites",
+          "reward": "2 Legendary Crate Keys"
+        }
+      ],
+      "mediaRankRequirements": [
+        "At least 20 valid invites",
+        "At least one active public social-media channel",
+        "Submit a public YouTube, Instagram, TikTok, or other social-media channel/profile link",
+        "Open a Discord ticket and provide your Minecraft username, invite proof, and channel link",
+        "Media Rank is limited to 20 approved creators and requires staff review and approval"
+      ],
+      "validInviteRules": [
+        "Only genuine, unique new members count as valid invites.",
+        "Self-invites, alternate accounts, fake accounts, and duplicate members do not count.",
+        "Staff verification is required before rewards are issued."
+      ]
+    }
+  },
+  "_ranksHelp": "Ranks are text only - no artwork is shown on rank cards or the rank detail page. Copy a { ... } block to add another rank and delete a block to remove one. 'colour' can be a name or hex value. 'price' can be per currency, one plain number in the base currency, or ready-made text such as 'Application only'. 'featured': true makes it the most popular rank. 'orderLink' is optional.",
+  "ranks": [
+    {
+      "name": "VIP",
+      "price": {
+        "INR": 99,
+        "USD": 1.19
+      },
+      "colour": "gold",
+      "tagline": "A great first upgrade for DPG Nation SMP.",
+      "perks": [
+        "Coloured name in chat",
+        "2 extra /home slots",
+        "/fly in the lobby",
+        "VIP role in Discord"
+      ],
+      "featured": false,
+      "badge": ""
+    },
+    {
+      "name": "Elite",
+      "price": {
+        "INR": 199,
+        "USD": 2.39
+      },
+      "colour": "#a855f7",
+      "tagline": "More convenience and extra server perks.",
+      "perks": [
+        "Everything in VIP",
+        "5 extra /home slots",
+        "Access to /workbench and /enderchest",
+        "Priority queue when the server is full",
+        "Monthly cosmetic crate"
+      ],
+      "featured": false,
+      "badge": ""
+    },
+    {
+      "name": "Legend",
+      "price": {
+        "INR": 299,
+        "USD": 3.59
+      },
+      "colour": "blue",
+      "tagline": "A premium rank for dedicated players.",
+      "perks": [
+        "Everything in Elite",
+        "Exclusive Legend chat prefix",
+        "Custom join message",
+        "Extra claim blocks",
+        "Legend role in Discord"
+      ],
+      "featured": true,
+      "badge": "Best value"
+    }
+  ]
+}
