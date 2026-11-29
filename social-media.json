@@ -1,0 +1,15 @@
+{
+  "_help": "Add or remove social profiles inside the socials array. Keep each entry's name and url. Use a full https:// link. Optional fields: handle, description, and icon. Save this file as social-media.json beside social-media.html.",
+  "pageTitle": "DPG Nation SMP | Social Media",
+  "heading": "Connect With Us",
+  "subtitle": "Follow DPG Nation SMP and Dragon Punch Gaming across our social platforms.",
+  "emptyMessage": "Our social links will be added here soon. Check back later!",
+  "socials": [],
+  "_example": {
+    "name": "YouTube",
+    "url": "https://www.youtube.com/@YourChannel",
+    "handle": "@YourChannel",
+    "description": "Videos, updates and livestreams.",
+    "icon": "▶"
+  }
+}
