@@ -110,27 +110,6 @@ body.nav-floating main{padding-top:84px}
 .btn.ghost{background:var(--glass);color:var(--text);border:1px solid var(--stroke);box-shadow:none;padding:14px 22px;font-size:.93rem;min-height:44px}
 .btn.ghost:hover{background:var(--glass-2);border-color:var(--stroke-2);filter:none}
 
-
-/* ---------- invite rewards page ---------- */
-.invite-store{display:grid;gap:22px}
-.invite-reward-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
-.invite-reward{padding:22px;border:1px solid var(--stroke);border-radius:18px;background:var(--glass);backdrop-filter:blur(12px)}
-.invite-reward h3{font-size:1.08rem;margin:8px 0}
-.invite-reward p,.invite-step p{color:var(--muted);line-height:1.65}
-.invite-reward .invite-number{font:800 clamp(1.8rem,4vw,2.5rem) var(--ui);letter-spacing:-.04em;color:var(--text)}
-.invite-tag{display:inline-flex;padding:6px 10px;border:1px solid var(--stroke);border-radius:99px;
-  color:var(--muted);font:700 .72rem var(--ui);letter-spacing:.08em;text-transform:uppercase}
-.invite-panel{padding:clamp(20px,3vw,30px);border:1px solid var(--stroke);border-radius:20px;background:var(--glass)}
-.invite-panel h2{font-size:clamp(1.35rem,3vw,1.8rem);margin-bottom:12px}
-.invite-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;counter-reset:invite}
-.invite-step{padding:18px;border-radius:15px;background:var(--glass-2);border:1px solid var(--stroke)}
-.invite-step b{display:block;margin:8px 0}
-.invite-step p{font-size:.92rem}
-.invite-step-num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:10px;
-  background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--text);font-weight:800}
-.invite-claim-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
-.invite-smallprint{font-size:.88rem;color:var(--muted);line-height:1.7}
-
 /* ---------- store body ---------- */
 #storeBody{position:relative;z-index:1;max-width:1240px;margin:auto;padding:clamp(20px,4vw,34px) clamp(16px,5vw,56px) clamp(48px,7vw,88px)}
 .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:28px}
@@ -536,6 +515,7 @@ footer.site-footer{position:relative;z-index:1;margin-top:clamp(16px,3vw,40px);b
   </a>
   <nav aria-label="Main">
     <a id="navStore" href="store.html" aria-current="page">Store</a>
+    <a id="navSocialMedia" href="social-media.html">Social Media</a>
   </nav>
   <div class="top-tools">
     <button class="user-chip" id="userBtn" type="button" aria-label="Set your Minecraft username">
@@ -712,18 +692,13 @@ const PAGES = [
   {
     id:"keys", tab:"Keys", kicker:"Server store", kind:"keys", source:"keys",
     title:"Crate keys", subtitle:"Open crates for cosmetics, gear and rare collectables. Keys are delivered to your account.",
-    boardTitle:"Crate key bundles", boardText:"Choose the key type that matches the Common or Legendary Crate.",
+    boardTitle:"Crate key bundles", boardText:"Keys work on every crate in the lobby - common, rare and legendary.",
     orderButtonText:"Buy keys", note:"",
     cards:[
       {name:"3 crate keys", amount:"x3", price:{INR:149,USD:1.99}, colour:"purple", tagline:"Try your luck on the common crate.", perks:["3 common crate keys","Works on all crates"], featured:false, badge:""},
       {name:"10 crate keys", amount:"x10", price:{INR:399,USD:4.99}, colour:"#a855f7", tagline:"A solid bundle with a bonus key.", perks:["10 common crate keys","+1 bonus key"], featured:true, badge:"Best value"},
       {name:"25 crate keys", amount:"x25", price:{INR:899,USD:11.99}, colour:"magenta", tagline:"For serious crate openers.", perks:["25 common crate keys","+5 legendary crate keys"], featured:false, badge:"Collector"}
     ]
-  },
-  {
-    id:"invites", tab:"Invite Store", kicker:"Community rewards", kind:"invites", source:"invites",
-    title:"Invite Store", subtitle:"Invite new players to DPG Nation SMP, earn rewards, and claim them through our Discord server.",
-    boardTitle:"Invite rewards", boardText:"Your valid invites unlock these rewards after staff verification.", note:""
   }
 ];
 const PAGE_IDS = PAGES.map(p=>p.id);
@@ -1675,77 +1650,6 @@ function buildCoinCard(item,index,page,colour,items){
   return card;
 }
 
-
-function buildInviteStorePage(cfg){
-  const wrap=el("div","invite-store");
-  const rewards=el("div","invite-reward-grid");
-
-  const rewardData=[
-    {tag:"Per valid invite",number:"1,000",title:"In-game coins",desc:"Earn 1,000 coins for every valid new player you invite. Staff adds the coins after checking your invite."},
-    {tag:"10 valid invites",number:"1×",title:"Common Crate Key",desc:"Reach 10 valid invites to claim one Common Crate Key."},
-    {tag:"20 valid invites",number:"MEDIA",title:"Media Rank",desc:"Reach 20 valid invites and provide at least one active public social-media channel link. Staff reviews the application."},
-    {tag:"50 valid invites",number:"2×",title:"Legendary Crate Keys",desc:"Reach 50 valid invites to claim two Legendary Crate Keys."}
-  ];
-  rewardData.forEach(item=>{
-    const card=el("article","invite-reward");
-    card.appendChild(el("span","invite-tag",item.tag));
-    card.appendChild(el("div","invite-number",item.number));
-    card.appendChild(el("h3",null,item.title));
-    card.appendChild(el("p",null,item.desc));
-    rewards.appendChild(card);
-  });
-  wrap.appendChild(rewards);
-
-  const how=el("section","invite-panel");
-  how.appendChild(el("h2",null,"How to invite players"));
-  const steps=el("div","invite-steps");
-  [
-    ["1","Join our Discord","Join the official DPG Nation SMP Discord server using the button below."],
-    ["2","Get your invite link","In Discord, open the server menu or invite option, create your personal invite link, and share it with friends."],
-    ["3","Invite real new players","Ask new players to join using your link and follow the server's joining instructions. Do not use alternate accounts or fake invites."],
-    ["4","Open a Discord ticket","Go to the server's ticket/support channel and choose the Invite Rewards option, if available. Submit your Minecraft username, Discord username, and invite proof."]
-  ].forEach(s=>{
-    const step=el("article","invite-step");
-    step.appendChild(el("span","invite-step-num",s[0]));
-    step.appendChild(el("b",null,s[1]));
-    step.appendChild(el("p",null,s[2]));
-    steps.appendChild(step);
-  });
-  how.appendChild(steps);
-  const discord=el("a","btn","Join Discord to claim");
-  discord.href=String((cfg&&cfg.discordLink)||"").trim()||"#";
-  discord.target="_blank";
-  discord.rel="noopener noreferrer";
-  if(discord.href==="#"){
-    discord.addEventListener("click",e=>{e.preventDefault();toast("Discord invite link is not configured in config.json");});
-  }
-  const actions=el("div","invite-claim-actions");
-  actions.appendChild(discord);
-  how.appendChild(actions);
-  wrap.appendChild(how);
-
-  const media=el("section","invite-panel");
-  media.appendChild(el("h2",null,"How to apply for Media Rank"));
-  media.appendChild(el("p",null,"You need at least 20 valid invites and at least one active public social-media channel (for example, YouTube, Instagram, or TikTok). Open a ticket in our Discord and select the Media Rank application option, if available."));
-  const mediaList=el("ul","coming-steps");
-  [
-    "Your Minecraft username",
-    "Your Discord username",
-    "Proof of at least 20 valid invites",
-    "A public link to at least one active social-media channel",
-    "A short note about the content you create"
-  ].forEach(t=>mediaList.appendChild(el("li",null,t)));
-  media.appendChild(mediaList);
-  wrap.appendChild(media);
-
-  const claim=el("section","invite-panel");
-  claim.appendChild(el("h2",null,"How rewards are claimed"));
-  claim.appendChild(el("p",null,"After reaching a reward milestone, open a ticket in Discord and choose Invite Rewards (or contact the staff team if that option is not shown). Include your Minecraft username and invite proof. For Media Rank, include your social-media channel link too. Staff will check that the invites are valid and then confirm and issue eligible rewards."));
-  claim.appendChild(el("p","invite-smallprint","Only genuine, unique new players count. Self-invites, alternate accounts, fake accounts, and removed/invalid members do not count. Rewards are not issued automatically by this webpage; wait for staff verification and confirmation."));
-  wrap.appendChild(claim);
-  return wrap;
-}
-
 function buildComingCard(page){
   const card=el("div","coming-card");
   card.dataset.page=page.id||"";
@@ -2113,11 +2017,7 @@ function renderPage(id){
   if(!isCards){
     $("currencySwitch").hidden=true;
     grid.hidden=true;
-    if(id==="invites"){
-      soon.appendChild(buildInviteStorePage(cfg));
-    }else{
-      soon.appendChild(buildComingCard(page));
-    }
+    soon.appendChild(buildComingCard(page));
     soon.hidden=false;
     $("storeNote").textContent=page.note||"";
     $("browseAll").hidden=true;
