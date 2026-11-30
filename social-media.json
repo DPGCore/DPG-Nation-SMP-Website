@@ -3,8 +3,58 @@
   "pageTitle": "DPG Nation SMP | Social Media",
   "heading": "Connect With Us",
   "subtitle": "Follow DPG Nation SMP and Dragon Punch Gaming across our social platforms.",
-  "emptyMessage": "Our social links will be added here soon. Check back later!",
-  "socials": [],
+  "emptyMessage": "Follow DPGCore and Dragon Punch channels on our social platforms.",
+  "socials": [
+    {
+      "name": "Discord Server",
+      "url": "https://discord.gg/AUrQRCEfEm",
+      "handle": "Join DPG Nation SMP",
+      "description": "Join our Discord community for server updates and community chat.",
+      "icon": "💬"
+    },
+    {
+      "name": "Dragon Punch Gaming",
+      "url": "https://youtube.com/@dpgcore?si=SAYPnux8ic_bjab3",
+      "handle": "YouTube · @DPGCore",
+      "description": "First YouTube channel — Dragon Punch Gaming.",
+      "icon": "▶"
+    },
+    {
+      "name": "Dragon Punch Entertainment",
+      "url": "https://youtube.com/@dpecore?si=y35bzZevbqrF2zhX",
+      "handle": "YouTube · @DPECore",
+      "description": "Second YouTube channel — Dragon Punch Entertainment.",
+      "icon": "▶"
+    },
+    {
+      "name": "DPHCore",
+      "url": "https://www.instagram.com/dphcore?lqvp=MTZiNnJqejUxbWZxbw==",
+      "handle": "Instagram · @DPHCore",
+      "description": "Follow DPHCore on Instagram.",
+      "icon": "📸"
+    },
+    {
+      "name": "DPGCore",
+      "url": "https://www.facebook.com/share/1EGxsagBcS/",
+      "handle": "Facebook · DPGCore",
+      "description": "Follow DPGCore on Facebook.",
+      "icon": "f"
+    },
+    {
+      "name": "DPGCore",
+      "url": "https://www.twitch.tv/dpgcore?sr=a",
+      "handle": "Twitch · @DPGCore",
+      "description": "Watch DPGCore on Twitch.",
+      "icon": "🎮"
+    },
+    {
+      "name": "DPGCore",
+      "url": "https://kick.com/dpgcore",
+      "handle": "Kick · @DPGCore",
+      "description": "Watch DPGCore on Kick.",
+      "icon": "🎥"
+    }
+  ],
   "_example": {
     "name": "YouTube",
     "url": "https://www.youtube.com/@YourChannel",
