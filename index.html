@@ -102,6 +102,15 @@ body.nav-floating main{padding-top:84px}
 .status.online .dot{background:#3ddc84}
 .status.online .dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #3ddc84;animation:pulse 1.8s ease-out infinite}
 .status.offline .dot{background:#ff5555}
+.status.maintenance{color:#ffb347;border-color:rgba(255,179,71,.45)}
+.status.maintenance .dot{background:#ffb347}
+.status.maintenance .dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #ffb347;animation:pulse 1.8s ease-out infinite}
+.maint-banner{position:relative;z-index:9;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+  padding:12px clamp(16px,5vw,56px);text-align:center;font:500 .95rem var(--ui);color:#1a1205;
+  background:repeating-linear-gradient(135deg,#ffb347 0 18px,#ffa62b 18px 36px);border-bottom:1px solid rgba(0,0,0,.25)}
+.maint-banner[hidden]{display:none}
+.maint-banner b{font-weight:800;letter-spacing:.02em}
+.maint-banner a{color:#1a1205;font-weight:700;text-decoration:underline}
 @keyframes pulse{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.7);opacity:0}}
 h1{font-size:clamp(2.7rem,7.2vw,5.2rem);margin-bottom:18px;overflow-wrap:anywhere;color:var(--text)}
 .lead{color:var(--muted);font-size:1.12rem;max-width:46ch;margin-bottom:30px;overflow-wrap:anywhere}
@@ -625,6 +634,12 @@ footer.site-footer{position:relative;z-index:1;margin-top:clamp(16px,3vw,40px);b
   <a class="store-btn social-btn" id="socialBtn" href="social-media.html">Social Media</a>
 </header>
 
+<div class="maint-banner" id="maintBanner" role="alert" hidden>
+  <span aria-hidden="true">🛠️</span><b id="maintTitle">Server under maintenance</b>
+  <span id="maintMessage"></span>
+  <a id="maintDiscord" target="_blank" rel="noopener">Discord</a>
+</div>
+
 <main id="main">
   <section class="hero" id="top">
     <div class="hero-text">
@@ -1009,6 +1024,7 @@ const FALLBACK = {
 
 /* site.json defaults - used when the file is missing or a key is left out */
 const DEFAULT_SITE = {
+  maintenance:{enabled:false,title:"Server under maintenance",message:"We're working on the server right now. It will be back soon - join our Discord for updates!"},
   floatingNavbar:false,
   enableStoreButton:true,
   pages:{ranks:true,coins:true,keys:true},
@@ -1033,6 +1049,7 @@ function mergeConfig(advanced,simple,site,store){
   ed.pages={...DEFAULT_SITE.pages,...((site&&site.pages)||{})};
   ed.hero={...DEFAULT_SITE.hero,...((site&&site.hero)||{})};
   ed.hero.discord={...DEFAULT_SITE.hero.discord,...(((site&&site.hero)||{}).discord||{})};
+  ed.maintenance={...DEFAULT_SITE.maintenance,...(((site||{}).maintenance)||{})};
   ed.liveChat={...DEFAULT_SITE.liveChat,...(((site||{}).liveChat)||{})};
   const modeIds=Array.isArray(ed.gameModes)?ed.gameModes:Object.keys(GAME_MODES);
   ed.gameModes=modeIds.filter(id=>GAME_MODES[id]);
@@ -1539,6 +1556,15 @@ function fill(cfg){
   $("heroDiscord").textContent=h.discordButton; $("stickyDiscord").textContent="Discord"; $("discordBtn").textContent=d.title;
   $("discordTitle").textContent=d.title; $("discordText").textContent=d.text;
 
+  /* maintenance mode (site.json -> maintenance) */
+  const mt=(cfg.editor&&cfg.editor.maintenance)||{};
+  $("maintBanner").hidden=mt.enabled!==true;
+  if(mt.enabled===true){
+    $("maintTitle").textContent=mt.title||"Server under maintenance";
+    $("maintMessage").textContent=mt.message||"";
+    $("maintDiscord").href=d.link;
+  }
+
   const nav=$("nav"); nav.innerHTML="";
   (cfg.nav||[]).forEach(n=>{
     if(!n) return;
@@ -2004,6 +2030,17 @@ async function updateStatus(cfg){
   if(statusRequestRunning) return;
   statusRequestRunning=true;
   const h=cfg.hero, st=$("status"), live=$("live");
+  const mt=cfg.editor&&cfg.editor.maintenance;
+  if(mt&&mt.enabled===true){
+    live.classList.remove("loading");
+    st.className="status maintenance"; $("statusText").textContent="Under maintenance";
+    $("playersNow").textContent="–"; $("playersMax").textContent="–"; $("playersBar").style.width="0";
+    $("statPlayers").textContent="–";
+    updatePlayerSection({now:"–",max:"–",note:"The server is under maintenance"});
+    $("motd").hidden=true; $("who").hidden=true;
+    statusRequestRunning=false;
+    return;
+  }
   try{
     const r=(await queryPlugin())||await queryServer(cfg.server);
     live.classList.remove("loading");

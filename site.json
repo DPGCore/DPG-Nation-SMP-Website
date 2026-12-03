@@ -1,6 +1,13 @@
 {
   "_help": "site.json = how the site behaves: the menu bar, which pages are switched on, the game mode cards and the homepage extras (live numbers, live chat). The store itself is in store.json; the server name, IP and Discord link are in config.json.",
 
+  "maintenance": {
+    "_help": "Set enabled to true while the server is under maintenance. The homepage shows a maintenance banner and the status badge says 'Under maintenance' instead of checking if the server is online. Set it back to false when the server is back.",
+    "enabled": true,
+    "title": "Server under maintenance",
+    "message": "We're working on the server right now. It will be back soon - join our Discord for updates!"
+  },
+
   "floatingNavbar": false,
   "_floatingNavbarHelp": "true = the top navbar floats over the page as a rounded bar. false = normal sticky navbar.",
 
