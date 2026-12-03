@@ -109,6 +109,8 @@ body.nav-floating main{padding-top:84px}
   padding:12px clamp(16px,5vw,56px);text-align:center;font:500 .95rem var(--ui);color:#1a1205;
   background:repeating-linear-gradient(135deg,#ffb347 0 18px,#ffa62b 18px 36px);border-bottom:1px solid rgba(0,0,0,.25)}
 .maint-banner[hidden]{display:none}
+body.maintenance-on .hero-text .edition-label,body.maintenance-on .hero-text .ipbox,body.maintenance-on #bedrockConnection,
+body.maintenance-on #navCopy,body.maintenance-on #stickyCopy,body.maintenance-on #join{display:none!important}
 .maint-banner b{font-weight:800;letter-spacing:.02em}
 .maint-banner a{color:#1a1205;font-weight:700;text-decoration:underline}
 @keyframes pulse{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.7);opacity:0}}
@@ -1065,7 +1067,10 @@ function mergeConfig(advanced,simple,site,store){
   const bedrockAnswer=s.bedrockPlayersCanJoin===true
     ? `Bedrock players can join at ${s.bedrockServerIp||(base.server&&base.server.bedrockIp)||"dpg-nation-smp-4097e1.in.bedrock.shulkerboxes.com"} using port ${s.bedrockPort||fb.server.bedrockPort}.`
     : "This server is for Java Edition players. Bedrock players cannot join.";
-  const faq=baseFaq.map(item=>item.q==="Can Bedrock players join?"?{...item,a:bedrockAnswer}:item);
+  const faqAnswer=ed.maintenance.enabled===true
+    ? "The server is under maintenance right now. The IP and port will be shown again when it is back - check our Discord for updates."
+    : bedrockAnswer;
+  const faq=baseFaq.map(item=>item.q==="Can Bedrock players join?"?{...item,a:faqAnswer}:item);
   const footer={...fb.footer,...(base.footer||{})};
 
   return {
@@ -1559,6 +1564,8 @@ function fill(cfg){
   /* maintenance mode (site.json -> maintenance) */
   const mt=(cfg.editor&&cfg.editor.maintenance)||{};
   $("maintBanner").hidden=mt.enabled!==true;
+  /* hide the server IP, Bedrock IP/port and copy buttons while under maintenance */
+  document.body.classList.toggle("maintenance-on",mt.enabled===true);
   if(mt.enabled===true){
     $("maintTitle").textContent=mt.title||"Server under maintenance";
     $("maintMessage").textContent=mt.message||"";
