@@ -759,8 +759,14 @@ function applyAccent(colour,cfg){
   if(meta) meta.setAttribute("content",o.accent);
 }
 
+/* the address players should copy: Bedrock IP:port on a Bedrock-only server (config.json -> javaPlayersCanJoin:false) */
+function joinAddress(cfg){
+  if(cfg.javaPlayersCanJoin===false&&cfg.bedrockPlayersCanJoin===true)
+    return (cfg.bedrockServerIp||cfg.serverIp)+":"+(cfg.bedrockPort||19132);
+  return cfg.serverIp;
+}
 function copyIp(cfg){
-  const ip=cfg.serverIp;
+  const ip=joinAddress(cfg);
   const done=()=>toast("IP copied!");
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(ip).then(done).catch(()=>fallbackCopy(ip,done));
@@ -2065,8 +2071,10 @@ function renderPage(id){
   buildCurrencySwitch(CONTEXT.currencyCfg,state,()=>renderPage(id));
 
   let note=page.note||"";
-  if(note && cfg.bedrockPlayersCanJoin===true){
-    note+=" Bedrock players can also join at "+cfg.serverIp+" using port "+(cfg.bedrockPort||19132)+".";
+  if(note && cfg.javaPlayersCanJoin===false && cfg.bedrockPlayersCanJoin===true){
+    note+=" Bedrock-only server: join at "+(cfg.bedrockServerIp||cfg.serverIp)+" using port "+(cfg.bedrockPort||19132)+".";
+  }else if(note && cfg.bedrockPlayersCanJoin===true){
+    note+=" Bedrock players can also join at "+(cfg.bedrockServerIp||cfg.serverIp)+" using port "+(cfg.bedrockPort||19132)+".";
   }
   $("storeNote").textContent=note;
   $("browseAll").hidden=true;
@@ -2232,7 +2240,7 @@ window.addEventListener("popstate",()=>renderPage(pageFromLocation()));
   $("browseStoreBtn").href=pageHref(pageEnabled(ed,"ranks")?"ranks":"coins");
 
   $("brandName").textContent=cfg.serverName;
-  $("ipText").textContent=cfg.serverIp;
+  $("ipText").textContent=joinAddress(cfg);
   $("copyIp").addEventListener("click",()=>copyIp(cfg));
   $("discordBtn").href=cfg.discordLink||FALLBACK.discordLink;
 

@@ -1,8 +1,10 @@
 {
   "serverName": "DPG Nation SMP",
-  "serverIp": "dpg-nation-smp-4097e1.play.shulkerboxes.com",
-  "bedrockServerIp": "dpg-nation-smp-4097e1.in.bedrock.shulkerboxes.com",
-  "bedrockPort": 19132,
+  "serverIp": "dpgnationsmp.plux.gg",
+  "javaPlayersCanJoin": false,
+  "_javaPlayersCanJoinHelp": "false = Bedrock-only server: the Java IP box is hidden and every Copy button copies the Bedrock IP.",
+  "bedrockServerIp": "dpgnationsmp.plux.gg",
+  "bedrockPort": 26285,
   "bedrockPlayersCanJoin": true,
   "discordLink": "https://discord.gg/zrsPm9yy74",
   "logoPath": "DPG Nation SMP Neon Crown Logo.png",

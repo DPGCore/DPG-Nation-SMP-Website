@@ -36,6 +36,11 @@ h1{font:400 clamp(2.5rem,7vw,4.8rem)/1.05 var(--head);margin-bottom:16px}
 .handle{color:var(--accent2)!important;font:600 .78rem var(--ui)!important}
 .open-link{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;padding:8px 13px;border-radius:10px;background:var(--accent);color:#06101d;text-decoration:none;font:700 .8rem var(--ui)}
 .empty{margin-top:38px;padding:24px;border:1px dashed var(--stroke);border-radius:16px;color:var(--muted);background:var(--glass)}
+.ip-pill{display:inline-flex;align-items:center;gap:10px;padding:7px 8px 7px 14px;border:1px solid var(--stroke);border-radius:12px;background:var(--glass);color:var(--text);font:600 .84rem var(--ui);cursor:pointer;max-width:100%}
+.ip-pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ip-pill b{padding:4px 10px;border-radius:8px;background:var(--accent);color:#06101d;font-weight:700}
+.ip-pill[hidden]{display:none}
+.top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 footer{border-top:1px solid var(--stroke);padding:24px clamp(16px,5vw,56px);color:var(--muted);font-size:.82rem;text-align:center}
 footer a{color:var(--text);text-decoration:none}
 @media(max-width:560px){.top{align-items:flex-start;flex-direction:column}.social-card{padding:16px}.social-icon{width:46px;height:46px}}
@@ -44,10 +49,13 @@ footer a{color:var(--text);text-decoration:none}
 <body>
 <header class="top">
   <a class="brand" id="brandName" href="index.html">DPG Nation SMP</a>
-  <nav class="nav" aria-label="Main navigation">
-    <a href="store.html">Store</a>
-    <a href="social-media.html" class="active" aria-current="page">Social Media</a>
-  </nav>
+  <div class="top-right">
+    <button class="ip-pill" id="copyIp" type="button" hidden><span id="ipText"></span><b>Copy</b></button>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="store.html">Store</a>
+      <a href="social-media.html" class="active" aria-current="page">Social Media</a>
+    </nav>
+  </div>
 </header>
 <main>
   <p class="kicker">Official Community Links</p>
@@ -94,6 +102,18 @@ function addCard(item){
     document.getElementById("footerName").textContent=brand;
     document.getElementById("heading").textContent=page.heading||"Connect With Us";
     document.getElementById("subtitle").textContent=page.subtitle||"Follow our social channels.";
+    /* server address from config.json (Bedrock IP:port on a Bedrock-only server) */
+    const bedrockOnly=config.javaPlayersCanJoin===false&&config.bedrockPlayersCanJoin===true;
+    const address=bedrockOnly?(config.bedrockServerIp||config.serverIp)+":"+(config.bedrockPort||19132):String(config.serverIp||"");
+    if(address){
+      const pill=document.getElementById("copyIp"),label=document.getElementById("ipText");
+      label.textContent=address; pill.hidden=false;
+      pill.addEventListener("click",async()=>{
+        try{await navigator.clipboard.writeText(address)}catch(e){
+          const t=document.createElement("textarea");t.value=address;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}
+        label.textContent="Copied!"; setTimeout(()=>label.textContent=address,1500);
+      });
+    }
     const colour=String(config.defaultColour||"blue").toLowerCase();
     if(PALETTE[colour]){document.documentElement.style.setProperty("--accent",PALETTE[colour][0]);document.documentElement.style.setProperty("--accent2",PALETTE[colour][1])}
     const items=Array.isArray(page.socials)?page.socials:[];

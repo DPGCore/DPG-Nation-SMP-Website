@@ -648,10 +648,12 @@ footer.site-footer{position:relative;z-index:1;margin-top:clamp(16px,3vw,40px);b
       <div class="status" id="status"><span class="dot"></span><span id="statusText">Checking…</span></div>
       <h1 id="heroName"></h1>
       <p id="heroTagline" class="lead"></p>
-      <p class="edition-label">Java Edition</p>
-      <div class="ipbox">
-        <code id="ipText"></code>
-        <button id="copyBtn" type="button">Copy Java IP</button>
+      <div id="javaConnection">
+        <p class="edition-label">Java Edition</p>
+        <div class="ipbox">
+          <code id="ipText"></code>
+          <button id="copyBtn" type="button">Copy Java IP</button>
+        </div>
       </div>
       <div id="bedrockConnection">
         <p class="edition-label">Bedrock Edition</p>
@@ -1064,8 +1066,11 @@ function mergeConfig(advanced,simple,site,store){
   const defaultColour=colourKey||fb.theme.default;
   const discordLink=s.discordLink||fb.discord.link;
   const baseFaq=(base.faq&&base.faq.length)?base.faq:fb.faq;
-  const bedrockAnswer=s.bedrockPlayersCanJoin===true
-    ? `Bedrock players can join at ${s.bedrockServerIp||(base.server&&base.server.bedrockIp)||"dpg-nation-smp-4097e1.in.bedrock.shulkerboxes.com"} using port ${s.bedrockPort||fb.server.bedrockPort}.`
+  const bedrockOnly=s.javaPlayersCanJoin===false&&s.bedrockPlayersCanJoin===true;
+  const bedrockAnswer=bedrockOnly
+    ? `Yes! ${s.serverName||"The server"} is a Bedrock-only server. Join at ${s.bedrockServerIp||s.serverIp} using port ${s.bedrockPort||fb.server.bedrockPort}.`
+    : s.bedrockPlayersCanJoin===true
+    ? `Bedrock players can join at ${s.bedrockServerIp||(base.server&&base.server.bedrockIp)||"dpgnationsmp.plux.gg"} using port ${s.bedrockPort||fb.server.bedrockPort}.`
     : "This server is for Java Edition players. Bedrock players cannot join.";
   const faqAnswer=ed.maintenance.enabled===true
     ? "The server is under maintenance right now. The IP and port will be shown again when it is back - check our Discord for updates."
@@ -1083,6 +1088,7 @@ function mergeConfig(advanced,simple,site,store){
       ip:s.serverIp||fb.server.ip,
       bedrockIp:s.bedrockServerIp||(base.server&&base.server.bedrockIp)||"",
       bedrock:s.bedrockPlayersCanJoin===true,
+      java:!(s.javaPlayersCanJoin===false&&s.bedrockPlayersCanJoin===true),
       bedrockPort:s.bedrockPort||fb.server.bedrockPort
     },
     logo:s.logoPath||base.logo||fb.logo,
@@ -1554,6 +1560,14 @@ function fill(cfg){
     i.src=cfg.logo; i.onerror=()=>i.style.display="none";
   });
   ["copyBtn","navCopy","stickyCopy"].forEach(id=>$(id).onclick=()=>copyIp(cfg,"java"));
+  /* Bedrock-only server (config.json -> javaPlayersCanJoin:false): no Java box, every copy button copies the Bedrock IP */
+  $("javaConnection").hidden=s.java===false;
+  if(s.java===false){
+    $("navIp").textContent=`${s.bedrockIp}:${s.bedrockPort||19132}`;
+    $("stickyCopy").textContent="Copy Bedrock IP";
+    $("bedrockCopyBtn").textContent="Copy IP + Port";
+    ["navCopy","stickyCopy"].forEach(id=>$(id).onclick=()=>copyIp(cfg,"bedrock"));
+  }
   $("bedrockCopyBtn").onclick=()=>copyIp(cfg,"bedrock");
 
   const d=cfg.discord;
@@ -1608,7 +1622,12 @@ function fill(cfg){
 
   $("joinTitle").textContent=cfg.howToJoin.title;
   const ol=$("joinSteps"); ol.innerHTML="";
-  cfg.howToJoin.steps.forEach((x,i)=>{const li=document.createElement("li");li.className="reveal";li.style.transitionDelay=i*110+"ms";li.textContent=x;ol.appendChild(li)});
+  const joinSteps=s.java===false
+    ? ["Open Minecraft Bedrock Edition (phone, Windows, Xbox, PlayStation or Switch).",
+       "Go to Play, then Servers, and tap Add Server.",
+       `Enter ${s.name} as the name, ${s.bedrockIp} as the address and ${s.bedrockPort||19132} as the port, then tap Play.`]
+    : cfg.howToJoin.steps;
+  joinSteps.forEach((x,i)=>{const li=document.createElement("li");li.className="reveal";li.style.transitionDelay=i*110+"ms";li.textContent=x;ol.appendChild(li)});
 
   $("faqTitle").textContent=cfg.faqTitle||"FAQ";
   const fl=$("faqList"); fl.innerHTML="";
@@ -1940,7 +1959,7 @@ async function getJSON(url){
 async function queryServer(s){
   /* Check each enabled edition with its OWN address. Java and Bedrock may use
      different hostnames, so never send the Java hostname to the Bedrock API. */
-  const targets=[{edition:"java",host:String(s.ip||"").trim()}];
+  const targets=s.java===false?[]:[{edition:"java",host:String(s.ip||"").trim()}];
   if(s.bedrock && s.bedrockIp){
     targets.push({edition:"bedrock",host:`${String(s.bedrockIp).trim()}:${s.bedrockPort||19132}`});
   }

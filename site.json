@@ -3,7 +3,7 @@
 
   "maintenance": {
     "_help": "Set enabled to true while the server is under maintenance. The homepage shows a maintenance banner and the status badge says 'Under maintenance' instead of checking if the server is online. Set it back to false when the server is back.",
-    "enabled": true,
+    "enabled": false,
     "title": "Server under maintenance",
     "message": "We're working on the server right now. It will be back soon - join our Discord for updates!"
   },
