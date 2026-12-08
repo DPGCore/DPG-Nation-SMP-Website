@@ -1,0 +1,9 @@
+# Never upload these: they hold passwords/secrets.
+secret.json
+secret.yml
+*.secret.json
+.env
+.env.*
+*.key
+*.pem
+.vercel

@@ -3,10 +3,48 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/store/ranks/:slug", "destination": "/store.html?page=ranks&item=:slug" },
-    { "source": "/store/ranks", "destination": "/store.html?page=ranks" },
-    { "source": "/store/:page/:slug", "destination": "/store.html?page=:page&item=:slug" },
-    { "source": "/store/:page", "destination": "/store.html?page=:page" },
-    { "source": "/store", "destination": "/store.html?page=all" }
+    {
+      "source": "/store/ranks/:slug",
+      "destination": "/store.html?page=ranks&item=:slug"
+    },
+    {
+      "source": "/store/ranks",
+      "destination": "/store.html?page=ranks"
+    },
+    {
+      "source": "/store/:page/:slug",
+      "destination": "/store.html?page=:page&item=:slug"
+    },
+    {
+      "source": "/store/:page",
+      "destination": "/store.html?page=:page"
+    },
+    {
+      "source": "/store",
+      "destination": "/store.html?page=all"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    }
   ]
 }

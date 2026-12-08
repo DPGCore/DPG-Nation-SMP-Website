@@ -966,17 +966,6 @@ function drawCheckout(){
   nameField.append(nameLabel,nameInput,el("small",null,"Your order is delivered to this account - check the spelling."));
   body.appendChild(nameField);
 
-  const mailField=el("div","checkout-field");
-  const mailLabel=el("label",null,"Email (optional)");
-  mailLabel.htmlFor="checkoutEmail";
-  const mailInput=document.createElement("input");
-  mailInput.id="checkoutEmail";
-  mailInput.type="email";
-  mailInput.autocomplete="email";
-  mailInput.placeholder="you@example.com";
-  mailField.append(mailLabel,mailInput,el("small",null,"Only used to send the receipt."));
-  body.appendChild(mailField);
-
   /* actions */
   const actions=el("div","checkout-actions");
   const pay=el("button","btn shop-cta","Continue to payment");
