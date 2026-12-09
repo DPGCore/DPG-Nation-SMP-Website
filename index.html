@@ -1643,7 +1643,7 @@ function fill(cfg){
 
   $("footerName").textContent=s.name;
   $("footerText").textContent=cfg.footer.text||"";
-  $("footerCopy").textContent="© "+new Date().getFullYear()+" "+s.name;
+  $("footerCopy").textContent="© "+new Date().getFullYear()+" "+s.name+" · DPGCore. All rights reserved.";
   const fk=$("footerLinks"); fk.innerHTML="";
   (cfg.footer.links||[]).forEach(l=>{const a=document.createElement("a");a.href=l.url;a.textContent=l.label;a.target="_blank";a.rel="noopener";fk.appendChild(a)});
 }

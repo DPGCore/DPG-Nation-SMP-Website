@@ -2235,7 +2235,7 @@ window.addEventListener("popstate",()=>renderPage(pageFromLocation()));
 
   $("footerName").textContent=cfg.serverName;
   $("footerText").textContent=cfg.footerText||FALLBACK.footerText;
-  $("footerCopy").textContent="© "+new Date().getFullYear()+" "+cfg.serverName;
+  $("footerCopy").textContent="© "+new Date().getFullYear()+" "+cfg.serverName+" · DPGCore. All rights reserved.";
   const homeLink=el("a",null,"Home");
   homeLink.href=homeHref();
   $("footerLinks").appendChild(homeLink);

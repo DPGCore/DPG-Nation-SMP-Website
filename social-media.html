@@ -65,7 +65,7 @@ footer a{color:var(--text);text-decoration:none}
   <p class="empty" id="emptyMessage" hidden></p>
 </main>
 <footer>
-  <span id="footerName">DPG Nation SMP</span> · <a href="store.html">Return to Store</a>
+  © <span id="footerYear">2026</span> <span id="footerName">DPG Nation SMP</span> · DPGCore. All rights reserved. · <a href="store.html">Return to Store</a>
 </footer>
 <script>
 const PALETTE={
@@ -100,6 +100,7 @@ function addCard(item){
     document.title=page.pageTitle||brand+" | Social Media";
     document.getElementById("brandName").textContent=brand;
     document.getElementById("footerName").textContent=brand;
+    document.getElementById("footerYear").textContent=new Date().getFullYear();
     document.getElementById("heading").textContent=page.heading||"Connect With Us";
     document.getElementById("subtitle").textContent=page.subtitle||"Follow our social channels.";
     /* server address from config.json (Bedrock IP:port on a Bedrock-only server) */
