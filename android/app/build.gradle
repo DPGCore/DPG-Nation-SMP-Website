@@ -1,0 +1,42 @@
+plugins {
+    id "com.android.application"
+}
+
+// The signing key comes from GitHub secrets (never from the repo), see .github/workflows/android-apk.yml
+def ks = System.getenv("ANDROID_KEYSTORE_PATH")
+
+android {
+    namespace "com.dpgcore.dpgnationsmp"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.dpgcore.dpgnationsmp"
+        minSdk 24
+        targetSdk 35
+        versionCode((System.getenv("APP_VERSION_CODE") ?: "1") as int)
+        versionName(System.getenv("APP_VERSION_NAME") ?: "1.0")
+    }
+
+    signingConfigs {
+        release {
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (ks) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

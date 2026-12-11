@@ -7,3 +7,10 @@ secret.yml
 *.key
 *.pem
 .vercel
+# Android build output and signing keys
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.keystore
+*.jks

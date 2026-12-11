@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DPG Nation SMP</string>
+    <!-- The website the app opens. Change this if the site moves. -->
+    <string name="site_url">https://dpg-nation-smp-website.vercel.app/</string>
+</resources>
